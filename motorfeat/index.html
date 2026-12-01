@@ -2,228 +2,423 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>모터핏 디테일링 — 모바일 전용 홈페이지 시안</title>
+<title>모터핏 디테일링</title>
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #0A0B0D;
+  --surface: #121418;
+  --ink: #F2F4F7;
+  --muted: #939AA4;
+  --line: rgba(242, 244, 247, 0.14);
+  --accent: #F2F4F7;
+  --accent-ink: #0A0B0D;
+  --radius: 0px;
+  --font-display: 'Pretendard', -apple-system, sans-serif;
+  --font-body: 'Pretendard', -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #090B0E;
-  color: #F5F7FA;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
   word-break: keep-all;
+  font-feature-settings: "tnum";
 }
-.shell {
-  max-width: 440px;
-  margin: 0 auto;
-  background: #10141A;
-  min-height: 100vh;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-  padding-bottom: 92px;
+::selection { background: var(--accent); color: var(--accent-ink); }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+/* Subtle top navigation */
+.site-nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(10,11,13,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
-.demo-bar {
-  background: #F59E0B;
-  color: #111418;
-  font-size: 11.5px;
+.nav-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 60px; gap: 16px;
+}
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 600; letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.nav-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 18px;
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: var(--radius); text-decoration: none;
+  font-size: 14px; font-weight: 600;
+  transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+.nav-cta:active { transform: scale(0.97); }
+
+/* Typography */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.22;
   font-weight: 700;
-  text-align: center;
-  padding: 9px 14px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
-.hero {
-  background: linear-gradient(180deg, #161D28 0%, #10141A 100%);
-  padding: 32px 22px 28px;
-  border-bottom: 1px solid rgba(255,255,255,0.10);
-}
-.eyebrow {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: #F59E0B;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.10);
-  padding: 5px 12px;
-  border-radius: 999px;
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   margin-bottom: 14px;
 }
-h1 {
-  font-size: 28px;
-  line-height: 1.28;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  margin-bottom: 12px;
+.lead {
+  font-size: clamp(15.5px, 1.8vw, 18px);
+  color: var(--muted);
+  line-height: 1.72;
+  max-width: 56ch;
 }
-h1 em { font-style: normal; color: #F59E0B; }
-.sub {
-  font-size: 14.5px;
-  color: #9AA5B4;
-  line-height: 1.62;
-  margin-bottom: 22px;
+
+/* Buttons */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 0 26px;
+  background: var(--accent); color: var(--accent-ink);
+  border: 1px solid var(--accent); border-radius: var(--radius);
+  text-decoration: none; font-size: 15.5px; font-weight: 600; cursor: pointer;
+  transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
 }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+.btn-primary:active { transform: scale(0.97); }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 0 22px;
+  border: 1px solid rgba(242,244,247,0.34); border-radius: var(--radius);
+  text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink);
+  transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
-.stat {
-  background: #181E27;
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 14px;
-  padding: 13px 8px;
-  text-align: center;
+.btn-ghost:active { transform: scale(0.97); }
+.btn-link {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--line);
+  padding: 12px 4px;
 }
-.sv { font-size: 17px; font-weight: 900; color: #F59E0B; letter-spacing: -0.02em; }
-.sk { font-size: 11px; color: #9AA5B4; margin-top: 3px; font-weight: 600; }
-.sec { padding: 26px 20px; border-bottom: 1px solid rgba(255,255,255,0.10); }
-.sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #F59E0B; margin-bottom: 6px; }
-.sec-h { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
-.sec-p { font-size: 13.5px; color: #9AA5B4; margin-bottom: 16px; }
-.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
-.opt-btn {
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover, .nav-cta:hover { opacity: 0.88; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-link:hover { text-decoration-color: var(--ink); }
+}
+
+/* World A: Atelier Split Editorial Hero */
+.hero-atelier { padding: 40px 0 56px; border-bottom: 1px solid var(--line); }
+.atelier-grid { display: grid; gap: 32px; align-items: center; }
+.atelier-frame { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+@media (min-width: 860px) {
+  .hero-atelier { padding: 68px 0 80px; }
+  .atelier-grid { grid-template-columns: 1.05fr 0.95fr; gap: 56px; }
+  .atelier-frame { aspect-ratio: 4 / 4.4; }
+}
+
+/* World B: Monolith Full-Bleed Automotive Hero */
+.hero-monolith { position: relative; min-height: 78vh; display: flex; align-items: flex-end; border-bottom: 1px solid var(--line); }
+.hero-media { position: absolute; inset: 0; overflow: hidden; }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,11,13,0.18) 0%, rgba(10,11,13,0.52) 60%, #0A0B0D 100%); }
+.hero-overlay { position: relative; z-index: 2; padding-top: 180px; padding-bottom: 48px; }
+.hero-monolith .lead { color: rgba(242,244,247,0.82); margin-top: 16px; }
+@media (min-width: 860px) {
+  .hero-monolith { min-height: 82vh; }
+  .hero-overlay { padding-bottom: 72px; }
+}
+
+/* World C: Blueprint Architectural Broadsheet Hero */
+.hero-blueprint { padding: 38px 0 56px; border-bottom: 1px solid var(--line); }
+.bp-top { display: grid; gap: 20px; margin-bottom: 32px; }
+.bp-photo { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+@media (min-width: 860px) {
+  .hero-blueprint { padding: 64px 0 76px; }
+  .bp-top { grid-template-columns: 1.2fr 0.8fr; align-items: end; gap: 48px; margin-bottom: 44px; }
+  .bp-photo { aspect-ratio: 21 / 10; }
+}
+
+/* Fact ledger strip (hairline architectural rules, zero boxed stat cards) */
+.facts-band { border-bottom: 1px solid var(--line); background: var(--surface); }
+.facts-list {
+  display: grid; grid-template-columns: 1fr;
+}
+.fact-item {
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+}
+.fact-item:last-child { border-bottom: none; }
+.fact-item dt { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+.fact-item dd { font-size: 16px; font-weight: 700; color: var(--ink); text-align: right; }
+@media (min-width: 760px) {
+  .facts-list { grid-template-columns: repeat(3, 1fr); }
+  .fact-item {
+    flex-direction: column; align-items: flex-start; gap: 6px;
+    padding: 26px 24px; border-bottom: none; border-right: 1px solid var(--line);
+  }
+  .fact-item:first-child { padding-left: 0; }
+  .fact-item:last-child { border-right: none; }
+  .fact-item dd { font-size: 19px; text-align: left; }
+}
+
+/* Sections */
+.section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 860px) { .section { padding: 84px 0; } }
+.section-grid { display: grid; gap: 32px; }
+@media (min-width: 860px) {
+  .section-grid { grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+}
+
+/* Interactive Inquiry Ledger (zero card slop, crisp tactile rows) */
+.ledger { border-top: 1px solid var(--ink); }
+.ledger-row {
   width: 100%; text-align: left; cursor: pointer;
-  background: #181E27; color: #F5F7FA;
-  border: 1.5px solid rgba(255,255,255,0.10); border-radius: 14px;
-  padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-  font-family: inherit; transition: all 0.15s ease;
+  background: transparent; color: var(--ink);
+  border: none; border-bottom: 1px solid var(--line);
+  padding: 18px 12px; min-height: 60px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-family: inherit;
+  transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
 }
-.opt-btn.active {
-  border-color: #F59E0B;
-  background: rgba(255,255,255,0.08);
-  box-shadow: 0 0 0 1px #F59E0B;
+.ledger-row:active { transform: scale(0.99); }
+.ledger-row.is-selected {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
-.ol { font-size: 14.5px; font-weight: 700; }
-.op { font-size: 13.5px; font-weight: 800; color: #F59E0B; }
-.time-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-.time-chip {
-  padding: 9px 13px; border-radius: 999px; cursor: pointer;
-  background: #181E27; color: #9AA5B4; border: 1px solid rgba(255,255,255,0.10);
-  font-size: 12.5px; font-weight: 700; font-family: inherit;
+.lr-main { font-size: 15.5px; font-weight: 600; }
+.lr-meta { font-size: 13.5px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+.ledger-row.is-selected .lr-meta { color: var(--ink); font-weight: 700; }
+
+.seg-label { font-size: 14px; font-weight: 600; color: var(--muted); margin: 26px 0 12px; }
+.seg-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg-btn {
+  min-height: 44px; padding: 0 16px; cursor: pointer;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
 }
-.time-chip.active { background: #F59E0B; color: #111418; border-color: #F59E0B; }
-.summary-card {
-  background: #181E27; border: 1.5px solid #F59E0B; border-radius: 16px;
-  padding: 16px; margin-bottom: 14px;
+.seg-btn:active { transform: scale(0.97); }
+.seg-btn.is-selected { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+
+.inquiry-draft {
+  margin-top: 24px; padding: 20px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
 }
-.sum-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
-.sum-row strong { color: #F59E0B; }
-.cta-btn {
-  display: block; width: 100%; text-align: center; text-decoration: none;
-  background: #F59E0B; color: #111418; font-size: 15.5px; font-weight: 800;
-  padding: 16px; border-radius: 14px; border: none; cursor: pointer;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+.draft-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.draft-text { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.6; }
+.draft-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.draft-actions .btn-primary { flex: 1; min-width: 200px; }
+.btn-copy {
+  min-height: 50px; padding: 0 18px; cursor: pointer;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  transition: transform 140ms var(--ease-out), border-color 150ms var(--ease-out);
 }
-.cta-sub { text-align: center; font-size: 12px; color: #9AA5B4; margin-top: 9px; }
-.feats { display: flex; flex-direction: column; gap: 10px; }
-.feat {
-  background: #181E27; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 15px 16px;
+.btn-copy:active { transform: scale(0.97); }
+
+/* Editorial Pillars (zero boxed cards, clean typographic rows) */
+.pillars { display: grid; gap: 28px; }
+.pillar { padding-top: 20px; border-top: 1px solid var(--line); }
+.pillar h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.pillar p { font-size: 15px; color: var(--muted); line-height: 1.72; }
+
+/* Reviews */
+.quotes { display: grid; gap: 28px; }
+.quote-row { padding-left: 18px; border-left: 1px solid var(--line); }
+.quote-row p { font-family: var(--font-display); font-size: 18px; line-height: 1.65; margin-bottom: 8px; }
+.quote-row cite { font-style: normal; font-size: 13.5px; color: var(--muted); }
+
+/* Location Footer */
+.site-footer { padding: 48px 0 100px; }
+.loc-grid { display: grid; gap: 14px; margin-top: 20px; font-size: 15px; color: var(--muted); }
+.loc-grid strong { color: var(--ink); font-weight: 600; display: inline-block; width: 64px; }
+.preview-note {
+  margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted); line-height: 1.6;
 }
-.ft { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #F5F7FA; }
-.fd { font-size: 13px; color: #9AA5B4; line-height: 1.55; }
-.revs { display: flex; flex-direction: column; gap: 10px; }
-.rev {
-  background: #181E27; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 14px 16px;
+
+/* Mobile bottom bar (hidden on desktop where top nav + inline CTA suffice) */
+.mobile-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+  background: rgba(10,11,13,0.88); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 10px;
 }
-.stars { color: #F59E0B; font-size: 13px; margin-bottom: 5px; letter-spacing: 1px; }
-.rev p { font-size: 13.5px; font-weight: 600; line-height: 1.55; }
-.info-box {
-  background: #181E27; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 16px;
-  font-size: 13.5px; color: #9AA5B4; display: flex; flex-direction: column; gap: 8px;
+.mobile-bar a {
+  flex: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius); text-decoration: none; font-size: 14.5px; font-weight: 600;
 }
-.info-box b { color: #F5F7FA; margin-right: 6px; }
-.sticky {
-  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 100%; max-width: 440px;
-  background: rgba(15,18,24,0.95);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255,255,255,0.10);
-  padding: 12px 16px; display: flex; gap: 10px; z-index: 50;
+.mb-sub { border: 1px solid var(--line); color: var(--ink); }
+.mb-main { background: var(--accent); color: var(--accent-ink); }
+@media (min-width: 860px) {
+  .mobile-bar { display: none; }
+  .site-footer { padding-bottom: 64px; }
 }
-.sticky a {
-  flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
-  padding: 13px 10px; font-size: 14px; font-weight: 800;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
-.btn-sec { background: #181E27; color: #F5F7FA; border: 1px solid rgba(255,255,255,0.10); }
-.btn-pri { background: #F59E0B; color: #111418; }
 </style>
 </head>
 <body>
-<div class="shell">
-  <div class="demo-bar">※ [모터핏 디테일링] 대표님 전용 무료 시안 (검색 미노출 · 요청 시 즉시 삭제)</div>
 
-  <header class="hero">
-    <div class="eyebrow">파주 운정역 165m · 누적 리뷰 232건 검증</div>
-    <h1>기온쿼츠·에이버리·3M 정품만,<br><em>신차패키지 · PPF · 랩핑</em> 전문샵</h1>
-    <p class="sub">차를 내 차처럼 소중하게 다루는 파주 운정 대표 멀티샵 모터핏. 정품 필름 보증과 22시 야간 운영으로 완벽한 시공과 사후관리를 약속합니다.</p>
-    <div class="stats"><div class="stat"><div class="sv">232건</div><div class="sk">누적 검증 리뷰</div></div><div class="stat"><div class="sv">100% 정품</div><div class="sk">기온·에이버리·3M</div></div><div class="stat"><div class="sv">22:00</div><div class="sk">야간 입고 가능</div></div></div>
-  </header>
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand-mark" href="#">모터핏 디테일링</a>
+    <a class="nav-cta" href="http://talk.naver.com/w40272" target="_blank" rel="noopener">견적 문의</a>
+  </div>
+</nav>
 
-  <section class="sec" id="quote">
-    <div class="sec-tag">QUICK ESTIMATE</div>
-    <h2 class="sec-h">원하는 시공 항목을 선택하세요</h2>
-    <p class="sec-p">차종과 원하시는 시공을 고르시면 네이버 톡톡으로 정확한 견적과 일정을 안내합니다.</p>
-    <div class="opts" id="opts"><button type="button" class="opt-btn active" data-label="신차패키지 (썬팅 + 생활보호PPF + 유리막)" data-price="맞춤 패키지 상담"><span class="ol">신차패키지 (썬팅 + 생활보호PPF + 유리막)</span><span class="op">맞춤 패키지 상담</span></button><button type="button" class="opt-btn" data-label="프론트 / 전체 PPF 보호 필름" data-price="정품 필름 시공"><span class="ol">프론트 / 전체 PPF 보호 필름</span><span class="op">정품 필름 시공</span></button><button type="button" class="opt-btn" data-label="전체 랩핑 / 포인트 랩핑" data-price="에이버리·3M 정품"><span class="ol">전체 랩핑 / 포인트 랩핑</span><span class="op">에이버리·3M 정품</span></button><button type="button" class="opt-btn" data-label="프리미엄 광택 + 기온쿼츠 유리막코팅" data-price="사후관리 포함"><span class="ol">프리미엄 광택 + 기온쿼츠 유리막코팅</span><span class="op">사후관리 포함</span></button></div>
-    <div class="sec-tag" style="margin-top:4px;">차량 유형 선택</div>
-    <div class="time-row" id="times"><button type="button" class="time-chip active" data-time="신차 출고 예정">신차 출고 예정</button><button type="button" class="time-chip" data-time="국산 세단/SUV">국산 세단/SUV</button><button type="button" class="time-chip" data-time="수입 세단/SUV">수입 세단/SUV</button><button type="button" class="time-chip" data-time="스포츠카/전기차">스포츠카/전기차</button></div>
-    <div class="summary-card">
-      <div class="sum-row"><span>선택 항목</span><strong id="sel-opt">신차패키지 (썬팅 + 생활보호PPF + 유리막)</strong></div>
-      <div class="sum-row"><span>참고 안내</span><strong id="sel-price">맞춤 패키지 상담</strong></div>
-      <div class="sum-row" style="margin-bottom:0;"><span>차량 유형 선택</span><strong id="sel-time">신차 출고 예정</strong></div>
-    </div>
-    <a class="cta-btn" href="http://talk.naver.com/w40272" target="_blank" rel="noopener">선택 시공 네이버 톡톡 1분 견적받기 →</a>
-    <p class="cta-sub">버튼 클릭 시 실제 [모터핏 디테일링] 공식 상담 채널로 바로 연결됩니다.</p>
-  </section>
+<main>
+  
+        <section class="hero hero-monolith">
+          <div class="hero-media">
+            <img src="../assets/hero-auto.jpg" alt="모터핏 디테일링 시공 공간" loading="eager">
+            <div class="hero-scrim"></div>
+          </div>
+          <div class="wrap hero-overlay">
+            <h1>파주 운정 정품 필름 멀티샵,
+신차패키지 · PPF · 랩핑</h1>
+            <p class="lead">기온쿼츠, 에이버리, 3M 정품만을 취급하며 누적 리뷰 232건으로 검증된 파주 운정 디테일링 전문샵입니다. 밤 22시 야간 영업과 철저한 사후관리로 소중한 차량을 책임집니다.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#inquiry">시공 견적 선택하기</a>
+              <a class="btn-ghost" href="https://m.place.naver.com/place/1758931790/home" target="_blank" rel="noopener">네이버 플레이스 보기</a>
+            </div>
+          </div>
+        </section>
 
-  <section class="sec">
-    <div class="sec-tag">WHY MOTORFEAT</div>
-    <h2 class="sec-h">운정 차주님 232명이 모터핏을 선택한 이유</h2>
-    <div class="feats"><div class="feat"><div class="ft">기온쿼츠 · 에이버리 · 3M 100% 정품 취급</div><div class="fd">저가 모조 필름은 절대 쓰지 않습니다. 검증된 글로벌 정품과 투명한 시공으로 내구성을 보장합니다.</div></div><div class="feat"><div class="ft">PPF 도어엣지 쿠폰 & 철저한 사후관리</div><div class="fd">시공에서 끝나지 않고 출고 후 관리까지 책임지는 파주 운정 대표 디테일링 멀티샵입니다.</div></div><div class="feat"><div class="ft">밤 22시 야간 영업 · 무료주차 · 출장/방문접수</div><div class="fd">퇴근 후 차량 입고 및 픽업이 편하도록 22시까지 운영하며 쾌적한 대기공간을 갖추고 있습니다.</div></div></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-tag">VERIFIED REVIEWS</div>
-    <h2 class="sec-h">실제 네이버 방문자 리뷰 핵심</h2>
-    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p>“차를 정말 소중하게 다뤄주시고 하나하나 친절하게 설명해 주셔서 믿고 맡겼습니다.”</p></div><div class="rev"><div class="stars">★★★★★</div><p>“시설이 깔끔하고 작업 퀄리티가 확실해서 주변 지인에게도 신차패키지 추천했어요.”</p></div></div>
-  </section>
-
-  <section class="sec" style="border-bottom:none;">
-    <div class="sec-tag">LOCATION &amp; HOURS</div>
-    <h2 class="sec-h">오시는 길 &amp; 운영 안내</h2>
-    <div class="info-box">
-      <div><b>위치</b> 경기 파주시 운정역길 399 1층 (운정역 2번 출구 165m)</div>
-      <div><b>운영</b> 매일 22:00까지 야간 운영 · 사전 예약 우선</div>
-      <div><b>편의</b> 무료주차 · 대기공간 · 출장/방문접수 · PPF 도어엣지 쿠폰</div>
+  <section class="facts-band" aria-label="핵심 정보">
+    <div class="wrap">
+      <dl class="facts-list"><div class="fact-item"><dt>네이버 플레이스 리뷰</dt><dd>232건 검증</dd></div><div class="fact-item"><dt>취급 브랜드</dt><dd>기온쿼츠 · 에이버리 · 3M 정품</dd></div><div class="fact-item"><dt>운영 시간</dt><dd>매일 밤 22시 야간 영업</dd></div></dl>
     </div>
   </section>
-</div>
 
-<div class="sticky">
-  <a class="btn-sec" href="https://m.place.naver.com/place/1758931790/home" target="_blank" rel="noopener">네이버 플레이스</a>
-  <a class="btn-pri" href="http://talk.naver.com/w40272" target="_blank" rel="noopener">톡톡 빠른 견적</a>
+  <section class="section" id="inquiry">
+    <div class="wrap section-grid">
+      <div>
+        <h2>원하는 시공 항목과 차종을 선택하세요</h2>
+        <p class="lead">선택하신 조건을 복사해 톡톡으로 보내주시면 빠르고 정확한 시공 일정과 견적을 안내합니다.</p>
+      </div>
+      <div>
+        <div class="ledger" id="opt-list"><button type="button" class="ledger-row is-selected" data-opt="신차패키지 (썬팅 + 생활보호PPF + 유리막)" data-note="패키지 맞춤 견적" aria-pressed="true"><span class="lr-main">신차패키지 (썬팅 + 생활보호PPF + 유리막)</span><span class="lr-meta">패키지 맞춤 견적</span></button><button type="button" class="ledger-row" data-opt="프론트 / 전체 PPF 보호 필름" data-note="정품 필름 보증 시공" aria-pressed="false"><span class="lr-main">프론트 / 전체 PPF 보호 필름</span><span class="lr-meta">정품 필름 보증 시공</span></button><button type="button" class="ledger-row" data-opt="전체 랩핑 / 포인트 랩핑" data-note="에이버리 · 3M 정품" aria-pressed="false"><span class="lr-main">전체 랩핑 / 포인트 랩핑</span><span class="lr-meta">에이버리 · 3M 정품</span></button><button type="button" class="ledger-row" data-opt="프리미엄 광택 + 기온쿼츠 유리막코팅" data-note="사후관리 포함" aria-pressed="false"><span class="lr-main">프리미엄 광택 + 기온쿼츠 유리막코팅</span><span class="lr-meta">사후관리 포함</span></button></div>
+        <p class="seg-label">차량 구분</p>
+        <div class="seg-group" id="seg-list"><button type="button" class="seg-btn is-selected" data-seg="신차 출고 예정" aria-pressed="true">신차 출고 예정</button><button type="button" class="seg-btn" data-seg="국산 세단/SUV" aria-pressed="false">국산 세단/SUV</button><button type="button" class="seg-btn" data-seg="수입 세단/SUV" aria-pressed="false">수입 세단/SUV</button><button type="button" class="seg-btn" data-seg="전기차/스포츠카" aria-pressed="false">전기차/스포츠카</button></div>
+        <div class="inquiry-draft">
+          <div class="draft-label">선택하신 내용으로 문의 문구가 자동 정리됩니다</div>
+          <div class="draft-text" id="draft-preview"></div>
+          <div class="draft-actions">
+            <button type="button" class="btn-copy" id="copy-btn">문의 문구 복사</button>
+            <a class="btn-primary" href="http://talk.naver.com/w40272" target="_blank" rel="noopener">네이버 톡톡 견적 접수</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap section-grid">
+      <div>
+        <h2>정품 자재와 타협 없는 마감 기준</h2>
+        <p class="lead">저가 모조 필름 대신 검증된 정품만을 사용해 시간이 지나도 황변과 들뜸 없는 결과물을 만듭니다.</p>
+      </div>
+      <div class="pillars"><article class="pillar"><h3>기온쿼츠 · 에이버리 · 3M 100% 정품 취급</h3><p>차량 도장면을 보호하는 필름과 코팅제는 검증된 정품만을 고집하며 투명하게 시공 과정을 공유합니다.</p></article><article class="pillar"><h3>PPF 도어엣지 쿠폰 및 출고 후 사후관리</h3><p>시공이 끝난 뒤에도 차량 컨디션이 오래 유지되도록 체계적인 애프터케어를 지원합니다.</p></article><article class="pillar"><h3>밤 22시 야간 영업 · 무료주차 · 출장/방문접수</h3><p>운정역 165m 위치에서 퇴근 후에도 편하게 입고·출고하실 수 있도록 22시까지 운영합니다.</p></article></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap section-grid">
+      <div>
+        <h2>방문 고객이 남긴 기록</h2>
+        <p class="lead">네이버 플레이스 실제 방문 리뷰에서 가장 많이 언급된 내용입니다.</p>
+      </div>
+      <div class="quotes"><blockquote class="quote-row"><p>“차를 정말 소중하게 다뤄주시고 시공 전후로 친절하게 설명해 주셔서 믿고 맡겼습니다.”</p><cite>네이버 플레이스 키워드 리뷰</cite></blockquote><blockquote class="quote-row"><p>“시설이 깔끔하고 작업 완성도가 높아 신차 출고한 지인에게도 바로 추천했습니다.”</p><cite>네이버 플레이스 리뷰 232건 중</cite></blockquote></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>오시는 길 및 운영 안내</h2>
+    <div class="loc-grid">
+      <div><strong>위치</strong>경기 파주시 운정역길 399 1층 (운정역 2번 출구 165m)</div>
+      <div><strong>운영</strong>매일 22:00까지 야간 운영</div>
+      <div><strong>안내</strong>무료주차 · 대기공간 · 출장/방문접수 · PPF 도어엣지 쿠폰</div>
+    </div>
+    <p class="preview-note">본 페이지는 모터핏 디테일링 대표님께 제안드리기 위해 제작한 비공개 시안입니다. 검색 엔진에 노출되지 않으며(noindex), 실제 제작 시 대표님의 실제 공간·시공 사진과 공식 도메인으로 교체됩니다. 삭제를 원하시면 즉시 비공개 처리합니다.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="mb-sub" href="https://m.place.naver.com/place/1758931790/home" target="_blank" rel="noopener">플레이스</a>
+  <a class="mb-main" href="http://talk.naver.com/w40272" target="_blank" rel="noopener">톡톡 견적 문의</a>
 </div>
 
 <script>
-const opts = document.querySelectorAll('#opts .opt-btn');
-const times = document.querySelectorAll('#times .time-chip');
-opts.forEach(btn => btn.addEventListener('click', () => {
-  opts.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('sel-opt').textContent = btn.dataset.label;
-  document.getElementById('sel-price').textContent = btn.dataset.price;
-}));
-times.forEach(btn => btn.addEventListener('click', () => {
-  times.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('sel-time').textContent = btn.dataset.time;
-}));
+const storeName = '모터핏 디테일링';
+let curOpt = '신차패키지 (썬팅 + 생활보호PPF + 유리막)';
+let curSeg = '신차 출고 예정';
+const segLabel = '차량 구분';
+
+function updateDraft() {
+  const text = `[${storeName} 상담 문의] ${curOpt} (${segLabel}: ${curSeg}) — 가능 일정 및 상세 안내 부탁드립니다.`;
+  document.getElementById('draft-preview').textContent = text;
+}
+updateDraft();
+
+document.querySelectorAll('#opt-list .ledger-row').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#opt-list .ledger-row').forEach(b => {
+      b.classList.remove('is-selected');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('is-selected');
+    btn.setAttribute('aria-pressed', 'true');
+    curOpt = btn.dataset.opt;
+    updateDraft();
+  });
+});
+
+document.querySelectorAll('#seg-list .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#seg-list .seg-btn').forEach(b => {
+      b.classList.remove('is-selected');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('is-selected');
+    btn.setAttribute('aria-pressed', 'true');
+    curSeg = btn.dataset.seg;
+    updateDraft();
+  });
+});
+
+document.getElementById('copy-btn').addEventListener('click', async (e) => {
+  const txt = document.getElementById('draft-preview').textContent;
+  try { await navigator.clipboard.writeText(txt); } catch (_) {}
+  const btn = e.currentTarget;
+  btn.textContent = '복사 완료';
+  setTimeout(() => { btn.textContent = '문의 문구 복사'; }, 1800);
+});
 </script>
 </body>
 </html>

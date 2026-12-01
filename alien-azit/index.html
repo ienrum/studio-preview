@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>에일리언아지트 본점</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --bg: #0A0B0D;
+  --surface: #121418;
+  --ink: #F2F4F7;
+  --muted: #939AA4;
+  --line: rgba(242, 244, 247, 0.14);
+  --accent: #F2F4F7;
+  --accent-ink: #0A0B0D;
+  --radius: 0px;
+  --font-display: 'Pretendard', -apple-system, sans-serif;
+  --font-body: 'Pretendard', -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  font-feature-settings: "tnum";
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+/* Subtle top navigation */
+.site-nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(10,11,13,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 60px; gap: 16px;
+}
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 600; letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.nav-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 18px;
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: var(--radius); text-decoration: none;
+  font-size: 14px; font-weight: 600;
+  transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+.nav-cta:active { transform: scale(0.97); }
+
+/* Typography */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+.lead {
+  font-size: clamp(15.5px, 1.8vw, 18px);
+  color: var(--muted);
+  line-height: 1.72;
+  max-width: 56ch;
+}
+
+/* Buttons */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 0 26px;
+  background: var(--accent); color: var(--accent-ink);
+  border: 1px solid var(--accent); border-radius: var(--radius);
+  text-decoration: none; font-size: 15.5px; font-weight: 600; cursor: pointer;
+  transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+.btn-primary:active { transform: scale(0.97); }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 0 22px;
+  border: 1px solid rgba(242,244,247,0.34); border-radius: var(--radius);
+  text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink);
+  transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.btn-ghost:active { transform: scale(0.97); }
+.btn-link {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--line);
+  padding: 12px 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover, .nav-cta:hover { opacity: 0.88; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-link:hover { text-decoration-color: var(--ink); }
+}
+
+/* World A: Atelier Split Editorial Hero */
+.hero-atelier { padding: 40px 0 56px; border-bottom: 1px solid var(--line); }
+.atelier-grid { display: grid; gap: 32px; align-items: center; }
+.atelier-frame { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+@media (min-width: 860px) {
+  .hero-atelier { padding: 68px 0 80px; }
+  .atelier-grid { grid-template-columns: 1.05fr 0.95fr; gap: 56px; }
+  .atelier-frame { aspect-ratio: 4 / 4.4; }
+}
+
+/* World B: Monolith Full-Bleed Automotive Hero */
+.hero-monolith { position: relative; min-height: 78vh; display: flex; align-items: flex-end; border-bottom: 1px solid var(--line); }
+.hero-media { position: absolute; inset: 0; overflow: hidden; }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,11,13,0.18) 0%, rgba(10,11,13,0.52) 60%, #0A0B0D 100%); }
+.hero-overlay { position: relative; z-index: 2; padding-top: 180px; padding-bottom: 48px; }
+.hero-monolith .lead { color: rgba(242,244,247,0.82); margin-top: 16px; }
+@media (min-width: 860px) {
+  .hero-monolith { min-height: 82vh; }
+  .hero-overlay { padding-bottom: 72px; }
+}
+
+/* World C: Blueprint Architectural Broadsheet Hero */
+.hero-blueprint { padding: 38px 0 56px; border-bottom: 1px solid var(--line); }
+.bp-top { display: grid; gap: 20px; margin-bottom: 32px; }
+.bp-photo { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+@media (min-width: 860px) {
+  .hero-blueprint { padding: 64px 0 76px; }
+  .bp-top { grid-template-columns: 1.2fr 0.8fr; align-items: end; gap: 48px; margin-bottom: 44px; }
+  .bp-photo { aspect-ratio: 21 / 10; }
+}
+
+/* Fact ledger strip (hairline architectural rules, zero boxed stat cards) */
+.facts-band { border-bottom: 1px solid var(--line); background: var(--surface); }
+.facts-list {
+  display: grid; grid-template-columns: 1fr;
+}
+.fact-item {
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+}
+.fact-item:last-child { border-bottom: none; }
+.fact-item dt { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+.fact-item dd { font-size: 16px; font-weight: 700; color: var(--ink); text-align: right; }
+@media (min-width: 760px) {
+  .facts-list { grid-template-columns: repeat(3, 1fr); }
+  .fact-item {
+    flex-direction: column; align-items: flex-start; gap: 6px;
+    padding: 26px 24px; border-bottom: none; border-right: 1px solid var(--line);
+  }
+  .fact-item:first-child { padding-left: 0; }
+  .fact-item:last-child { border-right: none; }
+  .fact-item dd { font-size: 19px; text-align: left; }
+}
+
+/* Sections */
+.section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 860px) { .section { padding: 84px 0; } }
+.section-grid { display: grid; gap: 32px; }
+@media (min-width: 860px) {
+  .section-grid { grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start; }
+}
+
+/* Interactive Inquiry Ledger (zero card slop, crisp tactile rows) */
+.ledger { border-top: 1px solid var(--ink); }
+.ledger-row {
+  width: 100%; text-align: left; cursor: pointer;
+  background: transparent; color: var(--ink);
+  border: none; border-bottom: 1px solid var(--line);
+  padding: 18px 12px; min-height: 60px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-family: inherit;
+  transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.ledger-row:active { transform: scale(0.99); }
+.ledger-row.is-selected {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.lr-main { font-size: 15.5px; font-weight: 600; }
+.lr-meta { font-size: 13.5px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+.ledger-row.is-selected .lr-meta { color: var(--ink); font-weight: 700; }
+
+.seg-label { font-size: 14px; font-weight: 600; color: var(--muted); margin: 26px 0 12px; }
+.seg-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg-btn {
+  min-height: 44px; padding: 0 16px; cursor: pointer;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.seg-btn:active { transform: scale(0.97); }
+.seg-btn.is-selected { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+
+.inquiry-draft {
+  margin-top: 24px; padding: 20px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.draft-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.draft-text { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.6; }
+.draft-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.draft-actions .btn-primary { flex: 1; min-width: 200px; }
+.btn-copy {
+  min-height: 50px; padding: 0 18px; cursor: pointer;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  transition: transform 140ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+.btn-copy:active { transform: scale(0.97); }
+
+/* Editorial Pillars (zero boxed cards, clean typographic rows) */
+.pillars { display: grid; gap: 28px; }
+.pillar { padding-top: 20px; border-top: 1px solid var(--line); }
+.pillar h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.pillar p { font-size: 15px; color: var(--muted); line-height: 1.72; }
+
+/* Reviews */
+.quotes { display: grid; gap: 28px; }
+.quote-row { padding-left: 18px; border-left: 1px solid var(--line); }
+.quote-row p { font-family: var(--font-display); font-size: 18px; line-height: 1.65; margin-bottom: 8px; }
+.quote-row cite { font-style: normal; font-size: 13.5px; color: var(--muted); }
+
+/* Location Footer */
+.site-footer { padding: 48px 0 100px; }
+.loc-grid { display: grid; gap: 14px; margin-top: 20px; font-size: 15px; color: var(--muted); }
+.loc-grid strong { color: var(--ink); font-weight: 600; display: inline-block; width: 64px; }
+.preview-note {
+  margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted); line-height: 1.6;
+}
+
+/* Mobile bottom bar (hidden on desktop where top nav + inline CTA suffice) */
+.mobile-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+  background: rgba(10,11,13,0.88); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 10px;
+}
+.mobile-bar a {
+  flex: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius); text-decoration: none; font-size: 14.5px; font-weight: 600;
+}
+.mb-sub { border: 1px solid var(--line); color: var(--ink); }
+.mb-main { background: var(--accent); color: var(--accent-ink); }
+@media (min-width: 860px) {
+  .mobile-bar { display: none; }
+  .site-footer { padding-bottom: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand-mark" href="#">에일리언아지트 본점</a>
+    <a class="nav-cta" href="http://talk.naver.com/wcaq4m" target="_blank" rel="noopener">견적 문의</a>
+  </div>
+</nav>
+
+<main>
+  
+        <section class="hero hero-monolith">
+          <div class="hero-media">
+            <img src="../assets/hero-auto.jpg" alt="에일리언아지트 본점 시공 공간" loading="eager">
+            <div class="hero-scrim"></div>
+          </div>
+          <div class="wrap hero-overlay">
+            <h1>판교 카페형 대형 오토 멀티샵,
+랩핑 · PPF · 틴팅 · 광택</h1>
+            <p class="lead">더아지트와 더카페 에일리언아지트를 함께 운영하는 판교 대표 대형 멀티 복합샵입니다. 무료 발렛과 쾌적한 카페형 대기 공간, 신속하고 합리적인 시공으로 네이버 리뷰 90건을 기록했습니다.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#inquiry">시공 견적 선택하기</a>
+              <a class="btn-ghost" href="https://m.place.naver.com/place/35524142/home" target="_blank" rel="noopener">네이버 플레이스 보기</a>
+            </div>
+          </div>
+        </section>
+
+  <section class="facts-band" aria-label="핵심 정보">
+    <div class="wrap">
+      <dl class="facts-list"><div class="fact-item"><dt>판교 대형 복합샵</dt><dd>더카페 · 멀티 시공 베이</dd></div><div class="fact-item"><dt>고객 검증 리뷰</dt><dd>네이버 90건 · ★ 5.0</dd></div><div class="fact-item"><dt>프리미엄 편의</dt><dd>무료 발렛 · 주차 · 반려동물</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="section" id="inquiry">
+    <div class="wrap section-grid">
+      <div>
+        <h2>원하는 시공 항목을 선택하세요</h2>
+        <p class="lead">신속한 작업 일정과 합리적인 견적을 판교 본점 네이버 톡톡으로 바로 확인하실 수 있습니다.</p>
+      </div>
+      <div>
+        <div class="ledger" id="opt-list"><button type="button" class="ledger-row is-selected" data-opt="전체 랩핑 / 포인트 랩핑" data-note="판교 본점 전문 시공" aria-pressed="true"><span class="lr-main">전체 랩핑 / 포인트 랩핑</span><span class="lr-meta">판교 본점 전문 시공</span></button><button type="button" class="ledger-row" data-opt="프론트 / 전체 PPF 보호 필름" data-note="정밀 재단 시공" aria-pressed="false"><span class="lr-main">프론트 / 전체 PPF 보호 필름</span><span class="lr-meta">정밀 재단 시공</span></button><button type="button" class="ledger-row" data-opt="프리미엄 틴팅(썬팅) 신차 패키지" data-note="열차단·시인성 최적화" aria-pressed="false"><span class="lr-main">프리미엄 틴팅(썬팅) 신차 패키지</span><span class="lr-meta">열차단·시인성 최적화</span></button><button type="button" class="ledger-row" data-opt="전문 광택 · 유리막코팅 케어" data-note="도장 컨디션 복원" aria-pressed="false"><span class="lr-main">전문 광택 · 유리막코팅 케어</span><span class="lr-meta">도장 컨디션 복원</span></button></div>
+        <p class="seg-label">방문 형태</p>
+        <div class="seg-group" id="seg-list"><button type="button" class="seg-btn is-selected" data-seg="신차 입고 예정" aria-pressed="true">신차 입고 예정</button><button type="button" class="seg-btn" data-seg="보유 차량 시공" aria-pressed="false">보유 차량 시공</button><button type="button" class="seg-btn" data-seg="발렛·픽업 문의" aria-pressed="false">발렛·픽업 문의</button><button type="button" class="seg-btn" data-seg="카페 방문 상담" aria-pressed="false">카페 방문 상담</button></div>
+        <div class="inquiry-draft">
+          <div class="draft-label">선택하신 내용으로 문의 문구가 자동 정리됩니다</div>
+          <div class="draft-text" id="draft-preview"></div>
+          <div class="draft-actions">
+            <button type="button" class="btn-copy" id="copy-btn">문의 문구 복사</button>
+            <a class="btn-primary" href="http://talk.naver.com/wcaq4m" target="_blank" rel="noopener">네이버 톡톡 빠른 견적</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap section-grid">
+      <div>
+        <h2>시공 시간마저 휴식이 되는 판교 본점</h2>
+        <p class="lead">차량 시공의 전문성과 머무는 공간의 품격을 동시에 갖춘 하이엔드 오토 라운지입니다.</p>
+      </div>
+      <div class="pillars"><article class="pillar"><h3>더아지트 · 더카페 에일리언아지트 대형 복합 인프라</h3><p>좁은 작업장이 아닌 쾌적한 카페형 대형 공간에서 차량 시공 과정을 편안하게 지켜보실 수 있습니다.</p></article><article class="pillar"><h3>신속한 작업과 합리적인 가격으로 검증된 리뷰 90건</h3><p>실방문 고객들이 '작업이 신속해요'와 '가격이 합리적이에요'를 가장 먼저 꼽아 주셨습니다.</p></article><article class="pillar"><h3>무료 발렛 · 무료 주차 · 반려동물 동반 환영</h3><p>바쁜 판교·분당 오너분들도 부담 없이 차량을 맡기고 찾아가실 수 있습니다.</p></article></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap section-grid">
+      <div>
+        <h2>방문 고객이 남긴 기록</h2>
+        <p class="lead">네이버 플레이스 실제 방문 리뷰에서 가장 많이 언급된 내용입니다.</p>
+      </div>
+      <div class="quotes"><blockquote class="quote-row"><p>“작업이 정말 신속하고 가격도 합리적인데 카페형 매장이라 대기 시간마저 쾌적했습니다.”</p><cite>네이버 플레이스 ★5.0 리뷰</cite></blockquote><blockquote class="quote-row"><p>“무료 발렛에 시설 규모가 커서 고가 차량도 안심하고 맡길 수 있는 판교 대표 샵입니다.”</p><cite>네이버 플레이스 리뷰 90건 중</cite></blockquote></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>오시는 길 및 운영 안내</h2>
+    <div class="loc-grid">
+      <div><strong>위치</strong>경기 성남시 분당구 판교로25번길 12-7 (판교 본점)</div>
+      <div><strong>운영</strong>사전 예약 우선 · 판교 본점 운영</div>
+      <div><strong>안내</strong>무료 발렛 · 무료주차 · 더카페 라운지 · 반려동물 동반</div>
+    </div>
+    <p class="preview-note">본 페이지는 에일리언아지트 본점 대표님께 제안드리기 위해 제작한 비공개 시안입니다. 검색 엔진에 노출되지 않으며(noindex), 실제 제작 시 대표님의 실제 공간·시공 사진과 공식 도메인으로 교체됩니다. 삭제를 원하시면 즉시 비공개 처리합니다.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="mb-sub" href="https://m.place.naver.com/place/35524142/home" target="_blank" rel="noopener">플레이스</a>
+  <a class="mb-main" href="http://talk.naver.com/wcaq4m" target="_blank" rel="noopener">톡톡 빠른 견적</a>
+</div>
+
+<script>
+const storeName = '에일리언아지트 본점';
+let curOpt = '전체 랩핑 / 포인트 랩핑';
+let curSeg = '신차 입고 예정';
+const segLabel = '방문 형태';
+
+function updateDraft() {
+  const text = `[${storeName} 상담 문의] ${curOpt} (${segLabel}: ${curSeg}) — 가능 일정 및 상세 안내 부탁드립니다.`;
+  document.getElementById('draft-preview').textContent = text;
+}
+updateDraft();
+
+document.querySelectorAll('#opt-list .ledger-row').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#opt-list .ledger-row').forEach(b => {
+      b.classList.remove('is-selected');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('is-selected');
+    btn.setAttribute('aria-pressed', 'true');
+    curOpt = btn.dataset.opt;
+    updateDraft();
+  });
+});
+
+document.querySelectorAll('#seg-list .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#seg-list .seg-btn').forEach(b => {
+      b.classList.remove('is-selected');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('is-selected');
+    btn.setAttribute('aria-pressed', 'true');
+    curSeg = btn.dataset.seg;
+    updateDraft();
+  });
+});
+
+document.getElementById('copy-btn').addEventListener('click', async (e) => {
+  const txt = document.getElementById('draft-preview').textContent;
+  try { await navigator.clipboard.writeText(txt); } catch (_) {}
+  const btn = e.currentTarget;
+  btn.textContent = '복사 완료';
+  setTimeout(() => { btn.textContent = '문의 문구 복사'; }, 1800);
+});
+</script>
+</body>
+</html>
