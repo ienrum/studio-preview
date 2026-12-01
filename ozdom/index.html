@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>오즈덤 (OZDOM) — 모바일 전용 홈페이지 시안</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #090B0E;
+  color: #F4F4F5;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.shell {
+  max-width: 440px;
+  margin: 0 auto;
+  background: #0D0D0F;
+  min-height: 100vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  padding-bottom: 92px;
+}
+.demo-bar {
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 14px;
+  letter-spacing: -0.01em;
+}
+.hero {
+  background: linear-gradient(180deg, #1E1315 0%, #0D0D0F 100%);
+  padding: 32px 22px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #EF4444;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+h1 em { font-style: normal; color: #EF4444; }
+.sub {
+  font-size: 14.5px;
+  color: #A1A1AA;
+  line-height: 1.62;
+  margin-bottom: 22px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat {
+  background: #18181C;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 13px 8px;
+  text-align: center;
+}
+.sv { font-size: 17px; font-weight: 900; color: #EF4444; letter-spacing: -0.02em; }
+.sk { font-size: 11px; color: #A1A1AA; margin-top: 3px; font-weight: 600; }
+.sec { padding: 26px 20px; border-bottom: 1px solid rgba(255,255,255,0.10); }
+.sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #EF4444; margin-bottom: 6px; }
+.sec-h { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+.sec-p { font-size: 13.5px; color: #A1A1AA; margin-bottom: 16px; }
+.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+.opt-btn {
+  width: 100%; text-align: left; cursor: pointer;
+  background: #18181C; color: #F4F4F5;
+  border: 1.5px solid rgba(255,255,255,0.10); border-radius: 14px;
+  padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.opt-btn.active {
+  border-color: #EF4444;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 1px #EF4444;
+}
+.ol { font-size: 14.5px; font-weight: 700; }
+.op { font-size: 13.5px; font-weight: 800; color: #EF4444; }
+.time-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.time-chip {
+  padding: 9px 13px; border-radius: 999px; cursor: pointer;
+  background: #18181C; color: #A1A1AA; border: 1px solid rgba(255,255,255,0.10);
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+}
+.time-chip.active { background: #EF4444; color: #FFFFFF; border-color: #EF4444; }
+.summary-card {
+  background: #18181C; border: 1.5px solid #EF4444; border-radius: 16px;
+  padding: 16px; margin-bottom: 14px;
+}
+.sum-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+.sum-row strong { color: #EF4444; }
+.cta-btn {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  background: #EF4444; color: #FFFFFF; font-size: 15.5px; font-weight: 800;
+  padding: 16px; border-radius: 14px; border: none; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+}
+.cta-sub { text-align: center; font-size: 12px; color: #A1A1AA; margin-top: 9px; }
+.feats { display: flex; flex-direction: column; gap: 10px; }
+.feat {
+  background: #18181C; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 15px 16px;
+}
+.ft { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #F4F4F5; }
+.fd { font-size: 13px; color: #A1A1AA; line-height: 1.55; }
+.revs { display: flex; flex-direction: column; gap: 10px; }
+.rev {
+  background: #18181C; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 14px 16px;
+}
+.stars { color: #F59E0B; font-size: 13px; margin-bottom: 5px; letter-spacing: 1px; }
+.rev p { font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.info-box {
+  background: #18181C; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 16px;
+  font-size: 13.5px; color: #A1A1AA; display: flex; flex-direction: column; gap: 8px;
+}
+.info-box b { color: #F4F4F5; margin-right: 6px; }
+.sticky {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 440px;
+  background: rgba(15,18,24,0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.10);
+  padding: 12px 16px; display: flex; gap: 10px; z-index: 50;
+}
+.sticky a {
+  flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
+  padding: 13px 10px; font-size: 14px; font-weight: 800;
+}
+.btn-sec { background: #18181C; color: #F4F4F5; border: 1px solid rgba(255,255,255,0.10); }
+.btn-pri { background: #EF4444; color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-bar">※ [오즈덤] 대표님 전용 무료 시안 (검색 미노출 · 요청 시 즉시 삭제)</div>
+
+  <header class="hero">
+    <div class="eyebrow">파주 야당역 · 에이버리 · VVIVID 카본 커스텀</div>
+    <h1>평범한 차를 <em>작품</em>으로,<br>랩핑 · PPF · 커스텀 스튜디오 OZDOM</h1>
+    <p class="sub">에이버리 사틴그레이부터 VVIVID 포지드 카본, JDM·스포츠카 실내 포인트 랩핑, 안드로이드 올인원 장착까지 매니아가 인정하는 파주 커스텀샵.</p>
+    <div class="stats"><div class="stat"><div class="sv">에이버리·VVIVID</div><div class="sk">정품 카본·사틴</div></div><div class="stat"><div class="sv">JDM·커스텀</div><div class="sk">실내 포인트 전문</div></div><div class="stat"><div class="sv">출장·방문</div><div class="sk">네이버페이 지원</div></div></div>
+  </header>
+
+  <section class="sec" id="quote">
+    <div class="sec-tag">CUSTOM BUILD QUOTE</div>
+    <h2 class="sec-h">원하는 커스텀 시공을 선택하세요</h2>
+    <p class="sec-p">이미지 가격표로 헷갈렸던 시공 옵션을 선택해 톡톡으로 바로 정확한 견적을 받아보세요.</p>
+    <div class="opts" id="opts"><button type="button" class="opt-btn active" data-label="전체 랩핑 (에이버리 사틴그레이 등)" data-price="정품 필름 맞춤 견적"><span class="ol">전체 랩핑 (에이버리 사틴그레이 등)</span><span class="op">정품 필름 맞춤 견적</span></button><button type="button" class="opt-btn" data-label="VVIVID 포지드 카본 / 실내 포인트 랩핑" data-price="JDM·스포츠카 특화"><span class="ol">VVIVID 포지드 카본 / 실내 포인트 랩핑</span><span class="op">JDM·스포츠카 특화</span></button><button type="button" class="opt-btn" data-label="생활보호 / 프론트 / 전체 PPF" data-price="도장 보호 필름"><span class="ol">생활보호 / 프론트 / 전체 PPF</span><span class="op">도장 보호 필름</span></button><button type="button" class="opt-btn" data-label="안드로이드 올인원 장착 / 스팀세차" data-price="전장 커스텀·케어"><span class="ol">안드로이드 올인원 장착 / 스팀세차</span><span class="op">전장 커스텀·케어</span></button></div>
+    <div class="sec-tag" style="margin-top:4px;">입고 방식 선택</div>
+    <div class="time-row" id="times"><button type="button" class="time-chip active" data-time="매장 방문 입고">매장 방문 입고</button><button type="button" class="time-chip" data-time="출장/픽업 상담">출장/픽업 상담</button><button type="button" class="time-chip" data-time="주말 시공 희망">주말 시공 희망</button><button type="button" class="time-chip" data-time="시공 기간 문의">시공 기간 문의</button></div>
+    <div class="summary-card">
+      <div class="sum-row"><span>선택 항목</span><strong id="sel-opt">전체 랩핑 (에이버리 사틴그레이 등)</strong></div>
+      <div class="sum-row"><span>참고 안내</span><strong id="sel-price">정품 필름 맞춤 견적</strong></div>
+      <div class="sum-row" style="margin-bottom:0;"><span>희망 시간/일정</span><strong id="sel-time">매장 방문 입고</strong></div>
+    </div>
+    <a class="cta-btn" href="http://talk.naver.com/w4cvvd" target="_blank" rel="noopener">오즈덤 네이버 톡톡 커스텀 견적 문의 →</a>
+    <p class="cta-sub">버튼 클릭 시 실제 [오즈덤] 공식 상담 채널로 바로 연결됩니다.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">WHY OZDOM AUTOMOTIVE</div>
+    <h2 class="sec-h">오즈덤(OZDOM) 커스텀이 특별한 이유</h2>
+    <div class="feats"><div class="feat"><div class="ft">에이버리 · VVIVID 프리미엄 필름 라인업</div><div class="fd">사틴그레이·포지드 카본 등 존재감 확실한 정품 필름으로 마감 퀄리티를 완성합니다.</div></div><div class="feat"><div class="ft">JDM·스포츠카 실내 랩핑 & 안드로이드 올인원</div><div class="fd">일반 샵에서 다루기 까다로운 스포츠카 실내 파츠 랩핑과 최신 전장 업그레이드까지 원스톱.</div></div><div class="feat"><div class="ft">방문·출장 접수 · 네이버페이 · 지역화폐 결제</div><div class="fd">편리한 결제 수단과 주차·반려동물 동반 가능 환경으로 부담 없이 방문하실 수 있습니다.</div></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">VERIFIED REVIEWS</div>
+    <h2 class="sec-h">실제 네이버 방문자 리뷰 핵심</h2>
+    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p>“까다로운 실내 포인트 랩핑과 카본 마감까지 칼같이 깔끔하게 시공해 주셨습니다.”</p></div><div class="rev"><div class="stars">★★★★★</div><p>“커스텀 이해도가 높아서 스포츠카·매니아 차량 믿고 맡길 수 있는 파주 최고 샵!”</p></div></div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="sec-tag">LOCATION &amp; HOURS</div>
+    <h2 class="sec-h">오시는 길 &amp; 운영 안내</h2>
+    <div class="info-box">
+      <div><b>위치</b> 경기 파주시 하우안길 38 2동 (야당역 3번 출구 679m)</div>
+      <div><b>운영</b> 사전 예약제 운영 · 방문/출장 상담 가능</div>
+      <div><b>편의</b> 무료주차 · 반려동물 동반 · 네이버페이 · 지역화폐 지원</div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <a class="btn-sec" href="https://m.place.naver.com/place/1214232245/home" target="_blank" rel="noopener">네이버 플레이스</a>
+  <a class="btn-pri" href="http://talk.naver.com/w4cvvd" target="_blank" rel="noopener">커스텀 견적 문의</a>
+</div>
+
+<script>
+const opts = document.querySelectorAll('#opts .opt-btn');
+const times = document.querySelectorAll('#times .time-chip');
+opts.forEach(btn => btn.addEventListener('click', () => {
+  opts.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-opt').textContent = btn.dataset.label;
+  document.getElementById('sel-price').textContent = btn.dataset.price;
+}));
+times.forEach(btn => btn.addEventListener('click', () => {
+  times.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-time').textContent = btn.dataset.time;
+}));
+</script>
+</body>
+</html>

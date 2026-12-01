@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>베리트디자인 일산점 — 모바일 전용 홈페이지 시안</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F2F4F7;
+  color: #1C1B19;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.shell {
+  max-width: 440px;
+  margin: 0 auto;
+  background: #FAFAF8;
+  min-height: 100vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.10);
+  padding-bottom: 92px;
+}
+.demo-bar {
+  background: #2E3A32;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 14px;
+  letter-spacing: -0.01em;
+}
+.hero {
+  background: linear-gradient(180deg, #F3F1EB 0%, #FAFAF8 100%);
+  padding: 32px 22px 28px;
+  border-bottom: 1px solid #E7E4DD;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #2E3A32;
+  background: rgba(0,0,0,0.04);
+  border: 1px solid #E7E4DD;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+h1 em { font-style: normal; color: #2E3A32; }
+.sub {
+  font-size: 14.5px;
+  color: #66625B;
+  line-height: 1.62;
+  margin-bottom: 22px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat {
+  background: #FFFFFF;
+  border: 1px solid #E7E4DD;
+  border-radius: 14px;
+  padding: 13px 8px;
+  text-align: center;
+}
+.sv { font-size: 17px; font-weight: 900; color: #2E3A32; letter-spacing: -0.02em; }
+.sk { font-size: 11px; color: #66625B; margin-top: 3px; font-weight: 600; }
+.sec { padding: 26px 20px; border-bottom: 1px solid #E7E4DD; }
+.sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #2E3A32; margin-bottom: 6px; }
+.sec-h { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+.sec-p { font-size: 13.5px; color: #66625B; margin-bottom: 16px; }
+.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+.opt-btn {
+  width: 100%; text-align: left; cursor: pointer;
+  background: #FFFFFF; color: #1C1B19;
+  border: 1.5px solid #E7E4DD; border-radius: 14px;
+  padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.opt-btn.active {
+  border-color: #2E3A32;
+  background: rgba(0,0,0,0.03);
+  box-shadow: 0 0 0 1px #2E3A32;
+}
+.ol { font-size: 14.5px; font-weight: 700; }
+.op { font-size: 13.5px; font-weight: 800; color: #2E3A32; }
+.time-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.time-chip {
+  padding: 9px 13px; border-radius: 999px; cursor: pointer;
+  background: #FFFFFF; color: #66625B; border: 1px solid #E7E4DD;
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+}
+.time-chip.active { background: #2E3A32; color: #FFFFFF; border-color: #2E3A32; }
+.summary-card {
+  background: #FFFFFF; border: 1.5px solid #2E3A32; border-radius: 16px;
+  padding: 16px; margin-bottom: 14px;
+}
+.sum-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+.sum-row strong { color: #2E3A32; }
+.cta-btn {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  background: #2E3A32; color: #FFFFFF; font-size: 15.5px; font-weight: 800;
+  padding: 16px; border-radius: 14px; border: none; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+}
+.cta-sub { text-align: center; font-size: 12px; color: #66625B; margin-top: 9px; }
+.feats { display: flex; flex-direction: column; gap: 10px; }
+.feat {
+  background: #FFFFFF; border: 1px solid #E7E4DD; border-radius: 14px; padding: 15px 16px;
+}
+.ft { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #1C1B19; }
+.fd { font-size: 13px; color: #66625B; line-height: 1.55; }
+.revs { display: flex; flex-direction: column; gap: 10px; }
+.rev {
+  background: #FFFFFF; border: 1px solid #E7E4DD; border-radius: 14px; padding: 14px 16px;
+}
+.stars { color: #F59E0B; font-size: 13px; margin-bottom: 5px; letter-spacing: 1px; }
+.rev p { font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.info-box {
+  background: #FFFFFF; border: 1px solid #E7E4DD; border-radius: 14px; padding: 16px;
+  font-size: 13.5px; color: #66625B; display: flex; flex-direction: column; gap: 8px;
+}
+.info-box b { color: #1C1B19; margin-right: 6px; }
+.sticky {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 440px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #E7E4DD;
+  padding: 12px 16px; display: flex; gap: 10px; z-index: 50;
+}
+.sticky a {
+  flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
+  padding: 13px 10px; font-size: 14px; font-weight: 800;
+}
+.btn-sec { background: #FFFFFF; color: #1C1B19; border: 1px solid #E7E4DD; }
+.btn-pri { background: #2E3A32; color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-bar">※ [베리트디자인 일산점] 대표님 전용 무료 시안 (검색 미노출 · 요청 시 즉시 삭제)</div>
+
+  <header class="hero">
+    <div class="eyebrow">고양 일산 아파트 인테리어 · 누적 리뷰 68건</div>
+    <h1>HTTPS 보안 적용 완료,<br>일산 아파트 <em>맞춤 리모델링</em> 상담 페이지</h1>
+    <p class="sub">모바일에서 '안전하지 않음' 경고가 뜨던 구식 사이트에서 벗어나, 평형·예산별 10초 무료 실측 상담으로 고단가 인테리어 문의를 바로 받으세요.</p>
+    <div class="stats"><div class="stat"><div class="sv">리뷰 68건</div><div class="sk">일산 검증 시공</div></div><div class="stat"><div class="sv">HTTPS</div><div class="sk">보안 인증 완료</div></div><div class="stat"><div class="sv">10초 견적</div><div class="sk">모바일 즉시 접수</div></div></div>
+  </header>
+
+  <section class="sec" id="quote">
+    <div class="sec-tag">INTERIOR CONSULTATION</div>
+    <h2 class="sec-h">우리 집 평형과 시공 범위를 선택하세요</h2>
+    <p class="sec-p">선택하신 조건에 맞춰 일산 지역 전문 디자이너가 무료 실측 및 맞춤 견적을 안내합니다.</p>
+    <div class="opts" id="opts"><button type="button" class="opt-btn active" data-label="20평대 아파트 전체 리모델링" data-price="맞춤 설계 · 실측 상담"><span class="ol">20평대 아파트 전체 리모델링</span><span class="op">맞춤 설계 · 실측 상담</span></button><button type="button" class="opt-btn" data-label="30평대 아파트 전체 리모델링" data-price="일산 구축 특화 시공"><span class="ol">30평대 아파트 전체 리모델링</span><span class="op">일산 구축 특화 시공</span></button><button type="button" class="opt-btn" data-label="40평대 이상 하이엔드 리모델링" data-price="프리미엄 마감재 제안"><span class="ol">40평대 이상 하이엔드 리모델링</span><span class="op">프리미엄 마감재 제안</span></button><button type="button" class="opt-btn" data-label="주방 · 욕실 · 도배/마루 부분 시공" data-price="합리적 예산 맞춤"><span class="ol">주방 · 욕실 · 도배/마루 부분 시공</span><span class="op">합리적 예산 맞춤</span></button></div>
+    <div class="sec-tag" style="margin-top:4px;">입주 / 공사 예정 시기</div>
+    <div class="time-row" id="times"><button type="button" class="time-chip active" data-time="1개월 이내">1개월 이내</button><button type="button" class="time-chip" data-time="2~3개월 이내">2~3개월 이내</button><button type="button" class="time-chip" data-time="3개월 이후">3개월 이후</button><button type="button" class="time-chip" data-time="단순 예산 문의">단순 예산 문의</button></div>
+    <div class="summary-card">
+      <div class="sum-row"><span>선택 항목</span><strong id="sel-opt">20평대 아파트 전체 리모델링</strong></div>
+      <div class="sum-row"><span>참고 안내</span><strong id="sel-price">맞춤 설계 · 실측 상담</strong></div>
+      <div class="sum-row" style="margin-bottom:0;"><span>희망 시간/일정</span><strong id="sel-time">1개월 이내</strong></div>
+    </div>
+    <a class="cta-btn" href="http://talk.naver.com/w17zni7" target="_blank" rel="noopener">베리트디자인 네이버 톡톡 무료 실측 신청 →</a>
+    <p class="cta-sub">버튼 클릭 시 실제 [베리트디자인 일산점] 공식 상담 채널로 바로 연결됩니다.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">WHY BERIT DESIGN ILSAN</div>
+    <h2 class="sec-h">일산 아파트 리모델링, 베리트디자인인 이유</h2>
+    <div class="feats"><div class="feat"><div class="ft">일산 지역 누적 리뷰 68건이 증명하는 마감력</div><div class="fd">구축 아파트 구조 이해도와 꼼꼼한 공정 관리로 입주 만족도가 높습니다.</div></div><div class="feat"><div class="ft">투명한 견적서 & 1:1 전담 디자이너 상담</div><div class="fd">불필요한 추가금 걱정 없이 고객 예산에 맞춘 최적의 자재와 레이아웃을 제안합니다.</div></div><div class="feat"><div class="ft">모바일 10초 접수 · 빠른 현장 실측 연결</div><div class="fd">어느 기기에서나 보안 경고 없이 1초 만에 열리고 바로 톡톡 상담으로 이어집니다.</div></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">VERIFIED REVIEWS</div>
+    <h2 class="sec-h">실제 네이버 방문자 리뷰 핵심</h2>
+    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p>“일산 아파트 구축 리모델링 맡겼는데 디테일과 사후 관리까지 정말 만족스러웠습니다.”</p></div><div class="rev"><div class="stars">★★★★★</div><p>“상담부터 마감까지 투명하게 소통해 주셔서 믿고 맡길 수 있는 인테리어 업체입니다.”</p></div></div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="sec-tag">LOCATION &amp; HOURS</div>
+    <h2 class="sec-h">오시는 길 &amp; 운영 안내</h2>
+    <div class="info-box">
+      <div><b>위치</b> 경기 고양시 일산 (베리트디자인 일산점)</div>
+      <div><b>운영</b> 사전 예약 상담 및 무료 현장 실측 지원</div>
+      <div><b>편의</b> HTTPS 모바일 최적화 · 네이버 톡톡 간편 상담</div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <a class="btn-sec" href="https://m.place.naver.com/place/38238166/home" target="_blank" rel="noopener">네이버 플레이스</a>
+  <a class="btn-pri" href="http://talk.naver.com/w17zni7" target="_blank" rel="noopener">무료 실측 신청</a>
+</div>
+
+<script>
+const opts = document.querySelectorAll('#opts .opt-btn');
+const times = document.querySelectorAll('#times .time-chip');
+opts.forEach(btn => btn.addEventListener('click', () => {
+  opts.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-opt').textContent = btn.dataset.label;
+  document.getElementById('sel-price').textContent = btn.dataset.price;
+}));
+times.forEach(btn => btn.addEventListener('click', () => {
+  times.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-time').textContent = btn.dataset.time;
+}));
+</script>
+</body>
+</html>

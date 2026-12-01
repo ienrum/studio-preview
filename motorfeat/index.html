@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>모터핏 디테일링 — 모바일 전용 홈페이지 시안</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #090B0E;
+  color: #F5F7FA;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.shell {
+  max-width: 440px;
+  margin: 0 auto;
+  background: #10141A;
+  min-height: 100vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  padding-bottom: 92px;
+}
+.demo-bar {
+  background: #F59E0B;
+  color: #111418;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 14px;
+  letter-spacing: -0.01em;
+}
+.hero {
+  background: linear-gradient(180deg, #161D28 0%, #10141A 100%);
+  padding: 32px 22px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #F59E0B;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+h1 em { font-style: normal; color: #F59E0B; }
+.sub {
+  font-size: 14.5px;
+  color: #9AA5B4;
+  line-height: 1.62;
+  margin-bottom: 22px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat {
+  background: #181E27;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 13px 8px;
+  text-align: center;
+}
+.sv { font-size: 17px; font-weight: 900; color: #F59E0B; letter-spacing: -0.02em; }
+.sk { font-size: 11px; color: #9AA5B4; margin-top: 3px; font-weight: 600; }
+.sec { padding: 26px 20px; border-bottom: 1px solid rgba(255,255,255,0.10); }
+.sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #F59E0B; margin-bottom: 6px; }
+.sec-h { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+.sec-p { font-size: 13.5px; color: #9AA5B4; margin-bottom: 16px; }
+.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+.opt-btn {
+  width: 100%; text-align: left; cursor: pointer;
+  background: #181E27; color: #F5F7FA;
+  border: 1.5px solid rgba(255,255,255,0.10); border-radius: 14px;
+  padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.opt-btn.active {
+  border-color: #F59E0B;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 1px #F59E0B;
+}
+.ol { font-size: 14.5px; font-weight: 700; }
+.op { font-size: 13.5px; font-weight: 800; color: #F59E0B; }
+.time-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.time-chip {
+  padding: 9px 13px; border-radius: 999px; cursor: pointer;
+  background: #181E27; color: #9AA5B4; border: 1px solid rgba(255,255,255,0.10);
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+}
+.time-chip.active { background: #F59E0B; color: #111418; border-color: #F59E0B; }
+.summary-card {
+  background: #181E27; border: 1.5px solid #F59E0B; border-radius: 16px;
+  padding: 16px; margin-bottom: 14px;
+}
+.sum-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+.sum-row strong { color: #F59E0B; }
+.cta-btn {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  background: #F59E0B; color: #111418; font-size: 15.5px; font-weight: 800;
+  padding: 16px; border-radius: 14px; border: none; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+}
+.cta-sub { text-align: center; font-size: 12px; color: #9AA5B4; margin-top: 9px; }
+.feats { display: flex; flex-direction: column; gap: 10px; }
+.feat {
+  background: #181E27; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 15px 16px;
+}
+.ft { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #F5F7FA; }
+.fd { font-size: 13px; color: #9AA5B4; line-height: 1.55; }
+.revs { display: flex; flex-direction: column; gap: 10px; }
+.rev {
+  background: #181E27; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 14px 16px;
+}
+.stars { color: #F59E0B; font-size: 13px; margin-bottom: 5px; letter-spacing: 1px; }
+.rev p { font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.info-box {
+  background: #181E27; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 16px;
+  font-size: 13.5px; color: #9AA5B4; display: flex; flex-direction: column; gap: 8px;
+}
+.info-box b { color: #F5F7FA; margin-right: 6px; }
+.sticky {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 440px;
+  background: rgba(15,18,24,0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.10);
+  padding: 12px 16px; display: flex; gap: 10px; z-index: 50;
+}
+.sticky a {
+  flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
+  padding: 13px 10px; font-size: 14px; font-weight: 800;
+}
+.btn-sec { background: #181E27; color: #F5F7FA; border: 1px solid rgba(255,255,255,0.10); }
+.btn-pri { background: #F59E0B; color: #111418; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-bar">※ [모터핏 디테일링] 대표님 전용 무료 시안 (검색 미노출 · 요청 시 즉시 삭제)</div>
+
+  <header class="hero">
+    <div class="eyebrow">파주 운정역 165m · 누적 리뷰 232건 검증</div>
+    <h1>기온쿼츠·에이버리·3M 정품만,<br><em>신차패키지 · PPF · 랩핑</em> 전문샵</h1>
+    <p class="sub">차를 내 차처럼 소중하게 다루는 파주 운정 대표 멀티샵 모터핏. 정품 필름 보증과 22시 야간 운영으로 완벽한 시공과 사후관리를 약속합니다.</p>
+    <div class="stats"><div class="stat"><div class="sv">232건</div><div class="sk">누적 검증 리뷰</div></div><div class="stat"><div class="sv">100% 정품</div><div class="sk">기온·에이버리·3M</div></div><div class="stat"><div class="sv">22:00</div><div class="sk">야간 입고 가능</div></div></div>
+  </header>
+
+  <section class="sec" id="quote">
+    <div class="sec-tag">QUICK ESTIMATE</div>
+    <h2 class="sec-h">원하는 시공 항목을 선택하세요</h2>
+    <p class="sec-p">차종과 원하시는 시공을 고르시면 네이버 톡톡으로 정확한 견적과 일정을 안내합니다.</p>
+    <div class="opts" id="opts"><button type="button" class="opt-btn active" data-label="신차패키지 (썬팅 + 생활보호PPF + 유리막)" data-price="맞춤 패키지 상담"><span class="ol">신차패키지 (썬팅 + 생활보호PPF + 유리막)</span><span class="op">맞춤 패키지 상담</span></button><button type="button" class="opt-btn" data-label="프론트 / 전체 PPF 보호 필름" data-price="정품 필름 시공"><span class="ol">프론트 / 전체 PPF 보호 필름</span><span class="op">정품 필름 시공</span></button><button type="button" class="opt-btn" data-label="전체 랩핑 / 포인트 랩핑" data-price="에이버리·3M 정품"><span class="ol">전체 랩핑 / 포인트 랩핑</span><span class="op">에이버리·3M 정품</span></button><button type="button" class="opt-btn" data-label="프리미엄 광택 + 기온쿼츠 유리막코팅" data-price="사후관리 포함"><span class="ol">프리미엄 광택 + 기온쿼츠 유리막코팅</span><span class="op">사후관리 포함</span></button></div>
+    <div class="sec-tag" style="margin-top:4px;">차량 유형 선택</div>
+    <div class="time-row" id="times"><button type="button" class="time-chip active" data-time="신차 출고 예정">신차 출고 예정</button><button type="button" class="time-chip" data-time="국산 세단/SUV">국산 세단/SUV</button><button type="button" class="time-chip" data-time="수입 세단/SUV">수입 세단/SUV</button><button type="button" class="time-chip" data-time="스포츠카/전기차">스포츠카/전기차</button></div>
+    <div class="summary-card">
+      <div class="sum-row"><span>선택 항목</span><strong id="sel-opt">신차패키지 (썬팅 + 생활보호PPF + 유리막)</strong></div>
+      <div class="sum-row"><span>참고 안내</span><strong id="sel-price">맞춤 패키지 상담</strong></div>
+      <div class="sum-row" style="margin-bottom:0;"><span>희망 시간/일정</span><strong id="sel-time">신차 출고 예정</strong></div>
+    </div>
+    <a class="cta-btn" href="http://talk.naver.com/w40272" target="_blank" rel="noopener">선택 시공 네이버 톡톡 1분 견적받기 →</a>
+    <p class="cta-sub">버튼 클릭 시 실제 [모터핏 디테일링] 공식 상담 채널로 바로 연결됩니다.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">WHY MOTORFEAT</div>
+    <h2 class="sec-h">운정 차주님 232명이 모터핏을 선택한 이유</h2>
+    <div class="feats"><div class="feat"><div class="ft">기온쿼츠 · 에이버리 · 3M 100% 정품 취급</div><div class="fd">저가 모조 필름은 절대 쓰지 않습니다. 검증된 글로벌 정품과 투명한 시공으로 내구성을 보장합니다.</div></div><div class="feat"><div class="ft">PPF 도어엣지 쿠폰 & 철저한 사후관리</div><div class="fd">시공에서 끝나지 않고 출고 후 관리까지 책임지는 파주 운정 대표 디테일링 멀티샵입니다.</div></div><div class="feat"><div class="ft">밤 22시 야간 영업 · 무료주차 · 출장/방문접수</div><div class="fd">퇴근 후 차량 입고 및 픽업이 편하도록 22시까지 운영하며 쾌적한 대기공간을 갖추고 있습니다.</div></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">VERIFIED REVIEWS</div>
+    <h2 class="sec-h">실제 네이버 방문자 리뷰 핵심</h2>
+    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p>“차를 정말 소중하게 다뤄주시고 하나하나 친절하게 설명해 주셔서 믿고 맡겼습니다.”</p></div><div class="rev"><div class="stars">★★★★★</div><p>“시설이 깔끔하고 작업 퀄리티가 확실해서 주변 지인에게도 신차패키지 추천했어요.”</p></div></div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="sec-tag">LOCATION &amp; HOURS</div>
+    <h2 class="sec-h">오시는 길 &amp; 운영 안내</h2>
+    <div class="info-box">
+      <div><b>위치</b> 경기 파주시 운정역길 399 1층 (운정역 2번 출구 165m)</div>
+      <div><b>운영</b> 매일 22:00까지 야간 운영 · 사전 예약 우선</div>
+      <div><b>편의</b> 무료주차 · 대기공간 · 출장/방문접수 · PPF 도어엣지 쿠폰</div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <a class="btn-sec" href="https://m.place.naver.com/place/1758931790/home" target="_blank" rel="noopener">네이버 플레이스</a>
+  <a class="btn-pri" href="http://talk.naver.com/w40272" target="_blank" rel="noopener">톡톡 빠른 견적</a>
+</div>
+
+<script>
+const opts = document.querySelectorAll('#opts .opt-btn');
+const times = document.querySelectorAll('#times .time-chip');
+opts.forEach(btn => btn.addEventListener('click', () => {
+  opts.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-opt').textContent = btn.dataset.label;
+  document.getElementById('sel-price').textContent = btn.dataset.price;
+}));
+times.forEach(btn => btn.addEventListener('click', () => {
+  times.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-time').textContent = btn.dataset.time;
+}));
+</script>
+</body>
+</html>

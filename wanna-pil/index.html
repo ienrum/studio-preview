@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>필라테스 워너필 — 모바일 전용 홈페이지 시안</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F2F4F7;
+  color: #231F1D;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.shell {
+  max-width: 440px;
+  margin: 0 auto;
+  background: #FDFBF9;
+  min-height: 100vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.10);
+  padding-bottom: 92px;
+}
+.demo-bar {
+  background: #8B5E4B;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 14px;
+  letter-spacing: -0.01em;
+}
+.hero {
+  background: linear-gradient(180deg, #FBF6F1 0%, #FDFBF9 100%);
+  padding: 32px 22px 28px;
+  border-bottom: 1px solid #ECE5DE;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #8B5E4B;
+  background: rgba(0,0,0,0.04);
+  border: 1px solid #ECE5DE;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+h1 em { font-style: normal; color: #8B5E4B; }
+.sub {
+  font-size: 14.5px;
+  color: #6D645E;
+  line-height: 1.62;
+  margin-bottom: 22px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat {
+  background: #FFFFFF;
+  border: 1px solid #ECE5DE;
+  border-radius: 14px;
+  padding: 13px 8px;
+  text-align: center;
+}
+.sv { font-size: 17px; font-weight: 900; color: #8B5E4B; letter-spacing: -0.02em; }
+.sk { font-size: 11px; color: #6D645E; margin-top: 3px; font-weight: 600; }
+.sec { padding: 26px 20px; border-bottom: 1px solid #ECE5DE; }
+.sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #8B5E4B; margin-bottom: 6px; }
+.sec-h { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+.sec-p { font-size: 13.5px; color: #6D645E; margin-bottom: 16px; }
+.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+.opt-btn {
+  width: 100%; text-align: left; cursor: pointer;
+  background: #FFFFFF; color: #231F1D;
+  border: 1.5px solid #ECE5DE; border-radius: 14px;
+  padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.opt-btn.active {
+  border-color: #8B5E4B;
+  background: rgba(0,0,0,0.03);
+  box-shadow: 0 0 0 1px #8B5E4B;
+}
+.ol { font-size: 14.5px; font-weight: 700; }
+.op { font-size: 13.5px; font-weight: 800; color: #8B5E4B; }
+.time-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.time-chip {
+  padding: 9px 13px; border-radius: 999px; cursor: pointer;
+  background: #FFFFFF; color: #6D645E; border: 1px solid #ECE5DE;
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+}
+.time-chip.active { background: #8B5E4B; color: #FFFFFF; border-color: #8B5E4B; }
+.summary-card {
+  background: #FFFFFF; border: 1.5px solid #8B5E4B; border-radius: 16px;
+  padding: 16px; margin-bottom: 14px;
+}
+.sum-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+.sum-row strong { color: #8B5E4B; }
+.cta-btn {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  background: #8B5E4B; color: #FFFFFF; font-size: 15.5px; font-weight: 800;
+  padding: 16px; border-radius: 14px; border: none; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+}
+.cta-sub { text-align: center; font-size: 12px; color: #6D645E; margin-top: 9px; }
+.feats { display: flex; flex-direction: column; gap: 10px; }
+.feat {
+  background: #FFFFFF; border: 1px solid #ECE5DE; border-radius: 14px; padding: 15px 16px;
+}
+.ft { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #231F1D; }
+.fd { font-size: 13px; color: #6D645E; line-height: 1.55; }
+.revs { display: flex; flex-direction: column; gap: 10px; }
+.rev {
+  background: #FFFFFF; border: 1px solid #ECE5DE; border-radius: 14px; padding: 14px 16px;
+}
+.stars { color: #F59E0B; font-size: 13px; margin-bottom: 5px; letter-spacing: 1px; }
+.rev p { font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.info-box {
+  background: #FFFFFF; border: 1px solid #ECE5DE; border-radius: 14px; padding: 16px;
+  font-size: 13.5px; color: #6D645E; display: flex; flex-direction: column; gap: 8px;
+}
+.info-box b { color: #231F1D; margin-right: 6px; }
+.sticky {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 440px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #ECE5DE;
+  padding: 12px 16px; display: flex; gap: 10px; z-index: 50;
+}
+.sticky a {
+  flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
+  padding: 13px 10px; font-size: 14px; font-weight: 800;
+}
+.btn-sec { background: #FFFFFF; color: #231F1D; border: 1px solid #ECE5DE; }
+.btn-pri { background: #8B5E4B; color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-bar">※ [필라테스 워너필] 대표님 전용 무료 시안 (검색 미노출 · 요청 시 즉시 삭제)</div>
+
+  <header class="hero">
+    <div class="eyebrow">광흥창역 1번 출구 199m · 1:1 & 2:1 프라이빗</div>
+    <h1>수업 중 전화 못 받아도 괜찮습니다,<br><em>24시간 체험 예약</em> 프라이빗 필라테스</h1>
+    <p class="sub">방문자 27명 중 27명 전원이 '자세를 꼼꼼히 봐주세요'로 인정한 1:1·2:1 맞춤 기구필라테스. 평일 밤 23시까지 직장인도 여유롭게 운동하세요.</p>
+    <div class="stats"><div class="stat"><div class="sv">27/27</div><div class="sk">자세 꼼꼼 만족</div></div><div class="stat"><div class="sv">23:00</div><div class="sk">평일 야간 운영</div></div><div class="stat"><div class="sv">1:1·2:1</div><div class="sk">프라이빗 전담</div></div></div>
+  </header>
+
+  <section class="sec" id="quote">
+    <div class="sec-tag">24H INSTANT BOOKING</div>
+    <h2 class="sec-h">10초 간편 체험 레슨 선택</h2>
+    <p class="sec-p">수업 중에도 기다리지 말고 원하는 레슨과 시간대를 선택해 바로 문의하세요.</p>
+    <div class="opts" id="opts"><button type="button" class="opt-btn active" data-label="1:1 프라이빗 기구필라테스 체험" data-price="체형 분석 + 맞춤 50분"><span class="ol">1:1 프라이빗 기구필라테스 체험</span><span class="op">체형 분석 + 맞춤 50분</span></button><button type="button" class="opt-btn" data-label="2:1 듀엣 기구필라테스 체험" data-price="지인·커플 맞춤 50분"><span class="ol">2:1 듀엣 기구필라테스 체험</span><span class="op">지인·커플 맞춤 50분</span></button><button type="button" class="opt-btn" data-label="직장인 퇴근 후 야간 집중반 (20~23시)" data-price="일정 맞춤 상담"><span class="ol">직장인 퇴근 후 야간 집중반 (20~23시)</span><span class="op">일정 맞춤 상담</span></button></div>
+    <div class="sec-tag" style="margin-top:4px;">희망 시간대 선택</div>
+    <div class="time-row" id="times"><button type="button" class="time-chip active" data-time="평일 오전">평일 오전</button><button type="button" class="time-chip" data-time="평일 오후">평일 오후</button><button type="button" class="time-chip" data-time="평일 야간(19~23시)">평일 야간(19~23시)</button><button type="button" class="time-chip" data-time="주말 협의">주말 협의</button></div>
+    <div class="summary-card">
+      <div class="sum-row"><span>선택 항목</span><strong id="sel-opt">1:1 프라이빗 기구필라테스 체험</strong></div>
+      <div class="sum-row"><span>참고 안내</span><strong id="sel-price">체형 분석 + 맞춤 50분</strong></div>
+      <div class="sum-row" style="margin-bottom:0;"><span>희망 시간/일정</span><strong id="sel-time">평일 오전</strong></div>
+    </div>
+    <a class="cta-btn" href="http://talk.naver.com/w41hti" target="_blank" rel="noopener">선택 내용으로 네이버 톡톡 체험 신청 →</a>
+    <p class="cta-sub">버튼 클릭 시 실제 [필라테스 워너필] 공식 상담 채널로 바로 연결됩니다.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">WHY WANNA PIL</div>
+    <h2 class="sec-h">필라테스 워너필이 선택받는 3가지 이유</h2>
+    <div class="feats"><div class="feat"><div class="ft">27/27 전원 인정, 꼼꼼한 자세 교정</div><div class="fd">대형 그룹 수업에서 놓치기 쉬운 호흡·정렬·코어 움직임을 1:1·2:1 프라이빗 환경에서 세밀하게 교정합니다.</div></div><div class="feat"><div class="ft">평일 밤 23시까지, 바쁜 직장인 맞춤</div><div class="fd">퇴근이 늦어도 꾸준히 출석할 수 있도록 야간 시간대 레슨을 넉넉히 운영합니다.</div></div><div class="feat"><div class="ft">수업에 100% 집중하는 프라이빗 공간</div><div class="fd">수업 중 상담으로 흐름이 끊기지 않도록 톡톡 간편 예약으로 모든 문의를 꼼꼼히 회신합니다.</div></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">VERIFIED REVIEWS</div>
+    <h2 class="sec-h">실제 네이버 방문자 리뷰 핵심</h2>
+    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p>“방문자 키워드 27명 전원 '자세를 꼼꼼히 봐주세요' 선택 — 체형별 맞춤 티칭 검증”</p></div><div class="rev"><div class="stars">★★★★★</div><p>“친절해요(24) · 수업이 체계적이에요 — 초보자도 부담 없이 꾸준히 다니는 프라이빗 스튜디오”</p></div></div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="sec-tag">LOCATION &amp; HOURS</div>
+    <h2 class="sec-h">오시는 길 &amp; 운영 안내</h2>
+    <div class="info-box">
+      <div><b>위치</b> 서울 마포구 서강로1길 22 101호 (6호선 광흥창역 1번 출구 199m)</div>
+      <div><b>운영</b> 평일 야간 23시까지 운영 · 100% 사전 예약제</div>
+      <div><b>편의</b> 1:1 / 2:1 프라이빗 전용 공간 · 네이버 톡톡 24시간 접수</div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <a class="btn-sec" href="https://m.place.naver.com/place/1313148048/home" target="_blank" rel="noopener">네이버 플레이스</a>
+  <a class="btn-pri" href="http://talk.naver.com/w41hti" target="_blank" rel="noopener">24시간 체험 문의</a>
+</div>
+
+<script>
+const opts = document.querySelectorAll('#opts .opt-btn');
+const times = document.querySelectorAll('#times .time-chip');
+opts.forEach(btn => btn.addEventListener('click', () => {
+  opts.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-opt').textContent = btn.dataset.label;
+  document.getElementById('sel-price').textContent = btn.dataset.price;
+}));
+times.forEach(btn => btn.addEventListener('click', () => {
+  times.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-time').textContent = btn.dataset.time;
+}));
+</script>
+</body>
+</html>

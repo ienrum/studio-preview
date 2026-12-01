@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>마포필라테스 — 모바일 전용 홈페이지 시안</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F2F4F7;
+  color: #1B2621;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.shell {
+  max-width: 440px;
+  margin: 0 auto;
+  background: #F9FBF9;
+  min-height: 100vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.10);
+  padding-bottom: 92px;
+}
+.demo-bar {
+  background: #285943;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 14px;
+  letter-spacing: -0.01em;
+}
+.hero {
+  background: linear-gradient(180deg, #EFF6F1 0%, #F9FBF9 100%);
+  padding: 32px 22px 28px;
+  border-bottom: 1px solid #E1EAE4;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #285943;
+  background: rgba(0,0,0,0.04);
+  border: 1px solid #E1EAE4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 28px;
+  line-height: 1.28;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+h1 em { font-style: normal; color: #285943; }
+.sub {
+  font-size: 14.5px;
+  color: #5C6B63;
+  line-height: 1.62;
+  margin-bottom: 22px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat {
+  background: #FFFFFF;
+  border: 1px solid #E1EAE4;
+  border-radius: 14px;
+  padding: 13px 8px;
+  text-align: center;
+}
+.sv { font-size: 17px; font-weight: 900; color: #285943; letter-spacing: -0.02em; }
+.sk { font-size: 11px; color: #5C6B63; margin-top: 3px; font-weight: 600; }
+.sec { padding: 26px 20px; border-bottom: 1px solid #E1EAE4; }
+.sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #285943; margin-bottom: 6px; }
+.sec-h { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+.sec-p { font-size: 13.5px; color: #5C6B63; margin-bottom: 16px; }
+.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+.opt-btn {
+  width: 100%; text-align: left; cursor: pointer;
+  background: #FFFFFF; color: #1B2621;
+  border: 1.5px solid #E1EAE4; border-radius: 14px;
+  padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  font-family: inherit; transition: all 0.15s ease;
+}
+.opt-btn.active {
+  border-color: #285943;
+  background: rgba(0,0,0,0.03);
+  box-shadow: 0 0 0 1px #285943;
+}
+.ol { font-size: 14.5px; font-weight: 700; }
+.op { font-size: 13.5px; font-weight: 800; color: #285943; }
+.time-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.time-chip {
+  padding: 9px 13px; border-radius: 999px; cursor: pointer;
+  background: #FFFFFF; color: #5C6B63; border: 1px solid #E1EAE4;
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+}
+.time-chip.active { background: #285943; color: #FFFFFF; border-color: #285943; }
+.summary-card {
+  background: #FFFFFF; border: 1.5px solid #285943; border-radius: 16px;
+  padding: 16px; margin-bottom: 14px;
+}
+.sum-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+.sum-row strong { color: #285943; }
+.cta-btn {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  background: #285943; color: #FFFFFF; font-size: 15.5px; font-weight: 800;
+  padding: 16px; border-radius: 14px; border: none; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+}
+.cta-sub { text-align: center; font-size: 12px; color: #5C6B63; margin-top: 9px; }
+.feats { display: flex; flex-direction: column; gap: 10px; }
+.feat {
+  background: #FFFFFF; border: 1px solid #E1EAE4; border-radius: 14px; padding: 15px 16px;
+}
+.ft { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #1B2621; }
+.fd { font-size: 13px; color: #5C6B63; line-height: 1.55; }
+.revs { display: flex; flex-direction: column; gap: 10px; }
+.rev {
+  background: #FFFFFF; border: 1px solid #E1EAE4; border-radius: 14px; padding: 14px 16px;
+}
+.stars { color: #F59E0B; font-size: 13px; margin-bottom: 5px; letter-spacing: 1px; }
+.rev p { font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.info-box {
+  background: #FFFFFF; border: 1px solid #E1EAE4; border-radius: 14px; padding: 16px;
+  font-size: 13.5px; color: #5C6B63; display: flex; flex-direction: column; gap: 8px;
+}
+.info-box b { color: #1B2621; margin-right: 6px; }
+.sticky {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 440px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #E1EAE4;
+  padding: 12px 16px; display: flex; gap: 10px; z-index: 50;
+}
+.sticky a {
+  flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
+  padding: 13px 10px; font-size: 14px; font-weight: 800;
+}
+.btn-sec { background: #FFFFFF; color: #1B2621; border: 1px solid #E1EAE4; }
+.btn-pri { background: #285943; color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-bar">※ [마포필라테스] 대표님 전용 무료 시안 (검색 미노출 · 요청 시 즉시 삭제)</div>
+
+  <header class="hero">
+    <div class="eyebrow">8년차 리뉴얼 오픈 · 광흥창역 4번 출구 18m</div>
+    <h1><em>간호사 출신 원장 직강</em>,<br>통증까지 세심하게 살피는 메디컬 필라테스</h1>
+    <p class="sub">전 국립암센터·뉴욕주 RN 간호사 경력의 8년차 원장이 1941년생부터 2006년생까지 내 몸에 꼭 맞는 안전한 재활·체형교정 수업을 지도합니다.</p>
+    <div class="stats"><div class="stat"><div class="sv">8년차</div><div class="sk">원장 직강 리뉴얼</div></div><div class="stat"><div class="sv">RN·RYT500</div><div class="sk">메디컬 전문 경력</div></div><div class="stat"><div class="sv">18m</div><div class="sk">광흥창역 도보 1분</div></div></div>
+  </header>
+
+  <section class="sec" id="quote">
+    <div class="sec-tag">TRIAL PROGRAM SELECTOR</div>
+    <h2 class="sec-h">원하시는 체험 프로그램을 선택하세요</h2>
+    <p class="sec-p">투명한 1회 체험가로 먼저 경험해 보신 뒤 정규 등록을 결정하실 수 있습니다.</p>
+    <div class="opts" id="opts"><button type="button" class="opt-btn active" data-label="1:4 소그룹 기구필라테스 1회 체험" data-price="15,000원"><span class="ol">1:4 소그룹 기구필라테스 1회 체험</span><span class="op">15,000원</span></button><button type="button" class="opt-btn" data-label="1:1 프라이빗 기구필라테스 체험" data-price="40,000원"><span class="ol">1:1 프라이빗 기구필라테스 체험</span><span class="op">40,000원</span></button><button type="button" class="opt-btn" data-label="1:1 메디컬 재활PT 집중 체험" data-price="40,000원"><span class="ol">1:1 메디컬 재활PT 집중 체험</span><span class="op">40,000원</span></button></div>
+    <div class="sec-tag" style="margin-top:4px;">주요 운동 목적 선택</div>
+    <div class="time-row" id="times"><button type="button" class="time-chip active" data-time="통증·재활 케어">통증·재활 케어</button><button type="button" class="time-chip" data-time="체형 교정">체형 교정</button><button type="button" class="time-chip" data-time="발레핏·소마틱">발레핏·소마틱</button><button type="button" class="time-chip" data-time="시니어·산전산후">시니어·산전산후</button></div>
+    <div class="summary-card">
+      <div class="sum-row"><span>선택 항목</span><strong id="sel-opt">1:4 소그룹 기구필라테스 1회 체험</strong></div>
+      <div class="sum-row"><span>참고 안내</span><strong id="sel-price">15,000원</strong></div>
+      <div class="sum-row" style="margin-bottom:0;"><span>희망 시간/일정</span><strong id="sel-time">통증·재활 케어</strong></div>
+    </div>
+    <a class="cta-btn" href="http://pf.kakao.com/_HYTPn/chat" target="_blank" rel="noopener">선택 프로그램 카카오채널 체험 신청 →</a>
+    <p class="cta-sub">버튼 클릭 시 실제 [마포필라테스] 공식 상담 채널로 바로 연결됩니다.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">WHY MAPO PILATES</div>
+    <h2 class="sec-h">타 센터와 비교할 수 없는 원장 직강 스펙</h2>
+    <div class="feats"><div class="feat"><div class="ft">압도적인 메디컬 간호사 커리어</div><div class="fd">전 국립암센터 폐암센터 간호사 · 미국 뉴욕주 RN 면허 · 전 메디플라워 자연출산센터 간호사 출신 원장이 직접 지도합니다.</div></div><div class="feat"><div class="ft">RYT 500hr · 대한필라테스협회 정식 자격</div><div class="fd">해부학 기반의 체계적인 필라테스·발레핏·소마틱 프로그램으로 통증 유무를 매 동작 세심하게 체크합니다.</div></div><div class="feat"><div class="ft">1941년생~2006년생 전 연령 맞춤 케어</div><div class="fd">학생·직장인 체형 교정부터 시니어 재활·산전산후 케어까지 안전하게 함께합니다.</div></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">VERIFIED REVIEWS</div>
+    <h2 class="sec-h">실제 네이버 방문자 리뷰 핵심</h2>
+    <div class="revs"><div class="rev"><div class="stars">★★★★★</div><p>“원장님이 간호사 출신이라 통증 유무를 쉼 없이 체크하며 세심하게 지도해 주셔서 믿음이 갑니다.”</p></div><div class="rev"><div class="stars">★★★★★</div><p>“수업이 체계적이고 자세를 꼼꼼히 봐주셔서 맞춤 케어를 받는 느낌이 확실해요.”</p></div></div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="sec-tag">LOCATION &amp; HOURS</div>
+    <h2 class="sec-h">오시는 길 &amp; 운영 안내</h2>
+    <div class="info-box">
+      <div><b>위치</b> 서울 마포구 독막로 176 3층 (6호선 광흥창역 4번 출구 18m)</div>
+      <div><b>운영</b> 8년차 리뉴얼 오픈 · 소그룹 및 1:1 예약제 운영</div>
+      <div><b>편의</b> 초역세권 도보 1분 · 1회 체험 후 정규 등록 선택 가능</div>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <a class="btn-sec" href="https://m.place.naver.com/place/1559680302/home" target="_blank" rel="noopener">네이버 플레이스</a>
+  <a class="btn-pri" href="http://pf.kakao.com/_HYTPn/chat" target="_blank" rel="noopener">카카오 체험 예약</a>
+</div>
+
+<script>
+const opts = document.querySelectorAll('#opts .opt-btn');
+const times = document.querySelectorAll('#times .time-chip');
+opts.forEach(btn => btn.addEventListener('click', () => {
+  opts.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-opt').textContent = btn.dataset.label;
+  document.getElementById('sel-price').textContent = btn.dataset.price;
+}));
+times.forEach(btn => btn.addEventListener('click', () => {
+  times.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sel-time').textContent = btn.dataset.time;
+}));
+</script>
+</body>
+</html>
